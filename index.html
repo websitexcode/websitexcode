@@ -3,9 +3,224 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>websitexcode</title>
+  <meta name="description" content="Giới thiệu về websitexcode — một dự án Pages mã nguồn mở.">
+  <meta name="theme-color" content="#101827">
+  <title>websitexcode — Pages mã nguồn mở</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b1020;
+      --panel: rgba(20, 29, 49, 0.78);
+      --text: #f3f6ff;
+      --muted: #aab5cc;
+      --accent: #8b9cff;
+      --accent-2: #63e6be;
+      --border: rgba(190, 204, 255, 0.16);
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      min-width: 320px;
+      background:
+        radial-gradient(ellipse at 75% 5%, rgba(86, 103, 255, 0.22), transparent 38rem),
+        radial-gradient(ellipse at 10% 45%, rgba(35, 205, 164, 0.10), transparent 32rem),
+        var(--bg);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+    }
+
+    a { color: inherit; }
+
+    .container { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 76px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand { display: inline-flex; gap: 11px; align-items: center; text-decoration: none; font-weight: 750; letter-spacing: -0.03em; }
+    .brand-mark { display: grid; width: 34px; height: 34px; place-items: center; border-radius: 11px; background: linear-gradient(135deg, var(--accent), #bd7cff); color: #101426; font-weight: 900; }
+    nav { display: flex; gap: 26px; align-items: center; color: var(--muted); font-size: 0.92rem; }
+    nav a { text-decoration: none; }
+    nav a:hover { color: var(--text); }
+
+    .hero { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 64px; align-items: center; padding: 100px 0 96px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: var(--accent-2); font-size: 0.82rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+    .eyebrow::before { content: ""; width: 22px; height: 1px; background: currentColor; }
+    h1 { max-width: 700px; margin: 17px 0 20px; font-size: clamp(2.8rem, 7vw, 5.25rem); line-height: 1.04; letter-spacing: -0.065em; }
+    h1 span { color: var(--accent); }
+    .lead { max-width: 620px; margin: 0; color: var(--muted); font-size: 1.15rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 30px; }
+    .button { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; gap: 10px; padding: 0 19px; border: 1px solid var(--border); border-radius: 12px; text-decoration: none; font-weight: 700; transition: transform 160ms ease, border-color 160ms ease; }
+    .button:hover { transform: translateY(-2px); border-color: rgba(190, 204, 255, 0.45); }
+    .button-primary { border-color: transparent; background: linear-gradient(135deg, #a5b1ff, #8b9cff); color: #101426; }
+    .button svg { width: 17px; height: 17px; }
+
+    .preview { position: relative; padding: 17px; border: 1px solid var(--border); border-radius: 20px; background: linear-gradient(145deg, rgba(28, 39, 67, 0.92), rgba(15, 22, 39, 0.88)); box-shadow: 0 28px 80px rgba(0, 0, 0, 0.32); transform: rotate(1.5deg); }
+    .window-bar { display: flex; gap: 6px; padding: 3px 4px 15px; }
+    .dot { width: 9px; height: 9px; border-radius: 50%; background: #ff7b83; }
+    .dot:nth-child(2) { background: #ffd166; }
+    .dot:nth-child(3) { background: #63e6be; }
+    .code { overflow: hidden; min-height: 230px; padding: 22px; border: 1px solid rgba(190, 204, 255, 0.1); border-radius: 12px; background: rgba(5, 9, 19, 0.62); color: #dce5ff; font: 0.88rem/1.9 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .code .comment { color: #7988a9; }
+    .code .blue { color: #9dacf9; }
+    .code .green { color: #63e6be; }
+    .code .pink { color: #ef9bff; }
+    .status { display: flex; gap: 9px; align-items: center; margin: 15px 3px 1px; color: var(--muted); font-size: 0.81rem; }
+    .status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--accent-2); box-shadow: 0 0 12px var(--accent-2); }
+
+    section { padding: 64px 0; }
+    .section-heading { max-width: 680px; margin-bottom: 30px; }
+    h2 { margin: 0 0 10px; font-size: clamp(1.8rem, 4vw, 2.6rem); line-height: 1.2; letter-spacing: -0.045em; }
+    .section-heading p, .card p { margin: 0; color: var(--muted); }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .card { padding: 23px; border: 1px solid var(--border); border-radius: 16px; background: var(--panel); }
+    .icon { display: grid; width: 42px; height: 42px; margin-bottom: 17px; place-items: center; border: 1px solid var(--border); border-radius: 12px; background: rgba(139, 156, 255, 0.1); color: var(--accent); font-size: 1.2rem; }
+    h3 { margin: 0 0 7px; font-size: 1.08rem; }
+    .how { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; counter-reset: step; }
+    .step { padding: 22px 0; border-top: 1px solid var(--border); counter-increment: step; }
+    .step::before { content: "0" counter(step); display: block; margin-bottom: 13px; color: var(--accent-2); font: 700 0.85rem ui-monospace, monospace; }
+    .step p { margin: 0; color: var(--muted); }
+    .cta { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 30px; border: 1px solid var(--border); border-radius: 18px; background: linear-gradient(110deg, rgba(139, 156, 255, 0.13), rgba(99, 230, 190, 0.06)); }
+    .cta h2 { font-size: 1.7rem; }
+    .cta p { margin: 0; color: var(--muted); }
+    footer { display: flex; justify-content: space-between; gap: 20px; padding: 30px 0 38px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.88rem; }
+    footer p { margin: 0; }
+    footer a { text-decoration: none; }
+    footer a:hover { color: var(--text); }
+
+    @media (max-width: 780px) {
+      .hero { grid-template-columns: 1fr; gap: 38px; padding: 72px 0; }
+      .preview { max-width: 540px; transform: none; }
+      .grid, .how { grid-template-columns: 1fr; }
+      .cta { align-items: flex-start; flex-direction: column; }
+    }
+    @media (max-width: 520px) {
+      .container { width: min(100% - 28px, 1120px); }
+      .topbar { min-height: 66px; }
+      nav { gap: 14px; font-size: 0.82rem; }
+      nav a:first-child { display: none; }
+      .hero { padding: 58px 0; }
+      .code { padding: 15px; font-size: 0.74rem; }
+      footer { flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: 0.01ms !important; }
+    }
+  </style>
 </head>
 <body>
-  <h1>Xin chào!</h1>
+  <header class="container topbar">
+    <a class="brand" href="#home" aria-label="websitexcode — trang chủ">
+      <span class="brand-mark" aria-hidden="true">W</span>
+      <span>websitexcode</span>
+    </a>
+    <nav aria-label="Điều hướng chính">
+      <a href="#about">Giới thiệu</a>
+      <a href="#features">Tính năng</a>
+      <a href="#start">Bắt đầu</a>
+      <a href="https://github.com/websitexcode/websitexcode">GitHub ↗</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="container hero" id="home">
+      <div>
+        <div class="eyebrow">Mã nguồn mở · Cộng đồng</div>
+        <h1>Chia sẻ ý tưởng.<br><span>Xuất bản tự do.</span></h1>
+        <p class="lead">websitexcode là một dự án Pages mã nguồn mở, nơi bạn có thể khám phá cách xây dựng và xuất bản trang web tĩnh — đơn giản, minh bạch và dành cho mọi người.</p>
+        <div class="actions">
+          <a class="button button-primary" href="https://github.com/websitexcode/websitexcode">
+            Khám phá mã nguồn
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+          </a>
+          <a class="button" href="#about">Tìm hiểu thêm</a>
+        </div>
+      </div>
+      <div class="preview" aria-label="Xem trước mã HTML của trang web">
+        <div class="window-bar" aria-hidden="true"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+        <div class="code" aria-hidden="true">
+          <div class="comment">&lt;!-- Một trang web bắt đầu từ đây --&gt;</div>
+          <div><span class="blue">&lt;main&gt;</span></div>
+          <div>&nbsp;&nbsp;<span class="blue">&lt;h1&gt;</span>Ý tưởng của bạn<span class="blue">&lt;/h1&gt;</span></div>
+          <div>&nbsp;&nbsp;<span class="blue">&lt;p&gt;</span>Chia sẻ với thế giới.<span class="blue">&lt;/p&gt;</span></div>
+          <div>&nbsp;&nbsp;<span class="green">&lt;a</span> <span class="pink">href</span>=<span class="green">"#bat-dau"</span><span class="green">&gt;</span>Bắt đầu<span class="green">&lt;/a&gt;</span></div>
+          <div><span class="blue">&lt;/main&gt;</span></div>
+          <div class="comment">&nbsp;</div>
+          <div class="comment">&lt;!-- Được xây dựng cùng cộng đồng --&gt;</div>
+        </div>
+        <div class="status">Sẵn sàng cho ý tưởng tiếp theo</div>
+      </div>
+    </section>
+
+    <section class="container" id="about">
+      <div class="section-heading">
+        <h2>Web tốt hơn khi được chia sẻ</h2>
+        <p>Một nơi để bắt đầu, học hỏi và cùng đóng góp. Dự án hướng đến sự gọn nhẹ, dễ tiếp cận và dễ tùy biến theo nhu cầu của bạn.</p>
+      </div>
+      <div class="grid" id="features">
+        <article class="card">
+          <div class="icon" aria-hidden="true">✦</div>
+          <h3>Mã nguồn mở</h3>
+          <p>Xem cách dự án hoạt động, tạo bản sao và đóng góp cải tiến cùng cộng đồng.</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">⌘</div>
+          <h3>Đơn giản, dễ bắt đầu</h3>
+          <p>Nội dung web tĩnh thân thiện, giúp bạn tập trung vào điều quan trọng: ý tưởng của mình.</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">◎</div>
+          <h3>Dành cho mọi người</h3>
+          <p>Thiết kế tương thích với nhiều kích thước màn hình và hỗ trợ giảm chuyển động.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="container" id="start">
+      <div class="section-heading">
+        <h2>Bắt đầu đóng góp</h2>
+        <p>Chỉ cần vài bước để khám phá dự án và tham gia xây dựng cùng mọi người.</p>
+      </div>
+      <div class="how">
+        <article class="step">
+          <h3>Khám phá</h3>
+          <p>Truy cập kho mã nguồn để tìm hiểu cấu trúc và các hướng dẫn của dự án.</p>
+        </article>
+        <article class="step">
+          <h3>Tạo điều của bạn</h3>
+          <p>Fork dự án, thử nghiệm ý tưởng và điều chỉnh nội dung theo cách riêng.</p>
+        </article>
+        <article class="step">
+          <h3>Chia sẻ cải tiến</h3>
+          <p>Mở pull request hoặc báo cáo vấn đề để cùng làm dự án tốt hơn.</p>
+        </article>
+      </div>
+      <div class="cta">
+        <div>
+          <h2>Cùng xây dựng web mở</h2>
+          <p>Mọi đóng góp và ý tưởng đều được chào đón.</p>
+        </div>
+        <a class="button button-primary" href="https://github.com/websitexcode/websitexcode">Tham gia trên GitHub ↗</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container">
+    <p>© <span id="year">2026</span> websitexcode · Được xây dựng với tinh thần mã nguồn mở.</p>
+    <a href="https://github.com/websitexcode/websitexcode">Mã nguồn trên GitHub ↗</a>
+  </footer>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
 </body>
 </html>
